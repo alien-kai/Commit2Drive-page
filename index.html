@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit2Drive: Perception-Grounded Language Decisions as Commitments for Trajectory Planning in Vision-Language-Action Driving Models</title>
+<meta name="description" content="Commit2Drive is a vision-language-action driving model whose trajectory follows the decision it states. With a 0.5B language model it reaches a Driving Score of 78.50 on Bench2Drive and a say-do gap of 1.8% in closed loop.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<!-- Link previews need full addresses: change these two if the page moves. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alien-kai.github.io/Commit2Drive-page/">
+<meta property="og:title" content="Commit2Drive: a vision-language-action driving model that does what it says">
+<meta property="og:description" content="The language decision becomes a commitment that the planned trajectory is trained to keep. 78.50 Driving Score on Bench2Drive with a 0.5B language model, and a say-do gap of 1.8% in closed loop.">
+<meta property="og:image" content="https://alien-kai.github.io/Commit2Drive-page/static/images/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans&amp;display=swap">
+<link rel="stylesheet" href="static/css/style.css">
+<script src="static/js/main.js" defer></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-wide has-text-centered">
+      <h1 class="title is-1 publication-title">Commit2Drive: Perception-Grounded Language Decisions as Commitments for Trajectory Planning in Vision-Language-Action Driving Models</h1>
+      <div class="is-size-5 publication-authors">
+        <!-- To link a name to a home page, wrap the inner span: <a href="https://..."><span class="author-name">Name</span></a> -->
+        <span class="author-block"><span class="author-name">Zikai Zhang</span>,</span>
+        <span class="author-block"><span class="author-name">Hubert P. H. Shum</span>,</span>
+        <span class="author-block"><span class="author-name">Toby Breckon</span><sup>&dagger;</sup></span>
+      </div>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">Department of Computer Science, Durham University</span>
+      </div>
+      <div class="publication-notes">
+        <span class="author-block"><sup>&dagger;</sup>Corresponding Author.</span>
+      </div>
+      <div class="publication-links">
+        <span class="link-block">
+          <a class="button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2611.34614" target="_blank" rel="noopener">
+            <span class="icon"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.75h5.5l3 3.05v9.45H4z"/><path d="M9.25 1.75V5h3.25M6 8h4.5M6 10.5h4.5"/></svg></span>
+            <span>arXiv</span>
+          </a>
+        </span>
+        <!-- Code: once the code is released, turn this span into a link like the arXiv button
+             (an <a class="button is-normal is-rounded is-dark"> with the address of the repository and the label "Code"). -->
+        <span class="link-block">
+          <span class="button is-normal is-rounded is-dark is-waiting" aria-disabled="true">
+            <span class="icon"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5M9 3L7 13"/></svg></span>
+            <span>Code (coming soon)</span>
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <section class="section hero is-light" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="column is-four-fifths has-text-centered">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p id="abstract-text">
+              Vision-Language-Action (VLA) models introduce language reasoning into end-to-end autonomous driving.
+              They output a language decision together with a trajectory, which makes the planner more interpretable.
+              However, in existing methods the language decision is either an independent output or an index that selects among similar candidate trajectories, and its annotations are not verified against the trajectory.
+              As a result, the language decision and the trajectory are often inconsistent in closed-loop driving.
+              To address this, we propose Commit2Drive, a framework that imposes the language decision as a consistency constraint on trajectory planning.
+              The decision is a commitment, a maneuver class with a continuous parameter that one deterministic rule reads from any trajectory, and it is grounded in facts reported by the perception of the model itself.
+              A Maneuver Bank maps the commitment to a code with a kinematic meaning, and consistency losses train the planner to execute every admissible decision of a scene, so that the trajectory follows the decision.
+              An automatic data pipeline supplies the supervision.
+              Decisions are labeled from the future motion of the expert, counterfactual executions train the decision and the trajectory together, and rule-based functions with a Vision-Language Model (VLM) generate, review and refine the language annotations.
+              The code is a lookup that involves no hidden state of the language model, so Commit2Drive is extensible to rule-based decisions, which the same planner executes without retraining.
+              Commit2Drive uses a 0.5B language model and runs closed-loop inference online on a single consumer graphics card.
+              On Bench2Drive, Commit2Drive reaches a Driving Score (DS) of 78.50 and a Success Rate (SR) of 55.91% with a lightweight model, which is competitive with the state of the art, and greatly reduces the language-action inconsistency.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="section" id="video">
+  <div class="container is-max-desktop">
+    <h2 class="title is-2">Overview Video</h2>
+    <video id="main-video" controls playsinline preload="none" width="1920" height="1080" poster="static/images/overview_poster.webp">
+      <source src="static/videos/commit2drive_overview.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="section" id="motivation">
+  <div class="container is-max-desktop">
+    <h2 class="title is-2">Motivation</h2>
+    <div class="content has-text-justified">
+      <p>
+        Comparison of Commit2Drive with existing VLA driving models.
+        (a) Existing VLM-based models state a decision that contradicts their own action, while the decision and the action of Commit2Drive are consistent.
+        (b) The decision tokens of MindDrive lead to nearly the same trajectory, while those of Commit2Drive lead to distinct motions.
+        (c) Paradigms of VLA models: independent outputs, the decision as an index, and the decision as a consistency constraint (ours).
+      </p>
+    </div>
+    <a class="zoom" href="static/images/teaser.webp" target="_blank" rel="noopener" title="Open the figure at full size">
+      <img src="static/images/teaser.webp" width="2400" height="1170" loading="lazy" decoding="async"
+           alt="At a red light an existing VLA model reads the light correctly, says accelerate, outputs a maintain-speed token and stops, while Commit2Drive states stop and stops. Plots show that the seven speed tokens of MindDrive give one motion and the four decisions of Commit2Drive give four. Diagrams of three VLA paradigms: independent outputs, decision as an index, decision as a consistency constraint.">
+    </a>
+  </div>
+</section>
+
+<section class="section" id="framework">
+  <div class="container is-max-desktop">
+    <h2 class="title is-2">Framework</h2>
+    <div class="content has-text-justified">
+      <p>
+        Overview of Commit2Drive.
+        From the perception facts <i>F</i> and the instruction <i>L</i>, the Decision Expert (&pi;<sub><i>d</i></sub>) outputs the language decision as a commitment (<i>d</i>,&nbsp;<i>&theta;</i>) inside the admissible set.
+        The Maneuver Bank encodes (<i>d</i>,&nbsp;<i>&theta;</i>) into the code <i>z</i> and decodes a nominal speed profile <i>&#373;</i>; both are fused into the speed branch of the Action Expert (&pi;<sub><i>g</i></sub>), whose trajectory <i>a</i> is trained to satisfy the consistency constraint &Phi;(<i>a</i>)&nbsp;=&nbsp;<i>d</i>.
+        Consistency losses train this mapping, and a rule-based function <i>r</i>(<i>s</i>) can issue the commitment.
+      </p>
+    </div>
+    <a class="zoom" href="static/images/framework.webp" target="_blank" rel="noopener" title="Open the figure at full size">
+      <img src="static/images/framework.webp" width="2400" height="793" loading="lazy" decoding="async"
+           alt="Architecture of Commit2Drive: perception facts and the instruction enter the Decision Expert, which outputs a commitment such as stop within 17 m; the Maneuver Bank turns it into a code and a nominal speed profile, both fused into the speed branch of the Action Expert; consistency losses tie the trajectory to the decision.">
+    </a>
+  </div>
+</section>
+
+<section class="section" id="pipeline">
+  <div class="container is-max-desktop">
+    <h2 class="title is-2">Data Pipeline</h2>
+    <div class="content has-text-justified">
+      <p>
+        Counterfactual decision-action data pipeline.
+        From a raw log frame, rule-based functions <i>generate</i> the decision label, the counterfactual executions, the admissible set and the perception facts.
+        A VLM and human experts <i>review</i> them; flagged records are fixed at the rule and regenerated, or <i>refined</i>.
+      </p>
+    </div>
+    <a class="zoom is-narrow" href="static/images/pipeline.webp" target="_blank" rel="noopener" title="Open the figure at full size">
+      <img src="static/images/pipeline.webp" width="1600" height="1437" loading="lazy" decoding="async"
+           alt="Data pipeline: from a raw log frame, rule-based functions produce the decision label, the counterfactual executions, the admissible set and the perception facts; a VLM reviewer and human experts check the records, flagged rules are fixed at their source and the records are regenerated.">
+    </a>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-2">Main Results</h2>
+    <div class="table-shot">
+      <h3 class="title is-5 has-text-centered">Closed-loop and multi-ability results on Bench2Drive</h3>
+      <a class="zoom" href="static/images/table_main.webp" target="_blank" rel="noopener" title="Open the table at full size">
+        <img src="static/images/table_main.webp" width="2400" height="1507" loading="lazy" decoding="async"
+             alt="Table of closed-loop and multi-ability results on Bench2Drive for traditional end-to-end methods, vision-language-action models and models reproduced on a local RTX 4090. Commit2Drive with a Qwen2-0.5B language model and online RL: Driving Score 78.50, Success Rate 55.91%, mean ability 59.48, average open-loop L2 0.60.">
+      </a>
+    </div>
+    <div class="table-row">
+      <div class="table-shot">
+        <h3 class="title is-5 has-text-centered">Say-do consistency on Bench2Drive</h3>
+        <a class="zoom" href="static/images/table_saydo.webp" target="_blank" rel="noopener" title="Open the table at full size">
+          <img src="static/images/table_saydo.webp" width="1200" height="380" loading="lazy" decoding="async"
+               alt="Table of say-do consistency on Bench2Drive. Say-do gap of the speed decision: MindDrive 83.5%, Commit2Drive 1.8%. Say-exec gap of the speed decision: MindDrive 69.6%, Commit2Drive 52.4%. For ORION only the yielding action is scored: 23.8% and 65.7%.">
+        </a>
+      </div>
+      <div class="table-shot">
+        <h3 class="title is-5 has-text-centered">Ablation of Commit2Drive</h3>
+        <a class="zoom" href="static/images/table_ablation.webp" target="_blank" rel="noopener" title="Open the table at full size">
+          <img src="static/images/table_ablation.webp" width="1200" height="305" loading="lazy" decoding="async"
+               alt="Ablation table of Commit2Drive: say-do gap 2.0%, L2 1.19 m, Driving Score 76.5, Success Rate 50.00%. Without the Maneuver Bank the say-do gap is 15.0%, without the counterfactual data 25.0%, without the consistency losses 8.0%.">
+        </a>
+      </div>
+      <div class="table-shot">
+        <h3 class="title is-5 has-text-centered">Latency breakdown with rule-based decisions</h3>
+        <a class="zoom" href="static/images/table_latency.webp" target="_blank" rel="noopener" title="Open the table at full size">
+          <img src="static/images/table_latency.webp" width="1200" height="355" loading="lazy" decoding="async"
+               alt="Table of the model time per step in ms, split into perception, decision and planner. Totals: ORION 251.1, MindDrive 246.2, Commit2Drive 259.8, and 216.7 with a rule-triggered decision, which takes 5.4 instead of 35.5.">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="qualitative">
+  <div class="container is-max-desktop">
+    <h2 class="title is-2">Qualitative Results</h2>
+
+    <figure class="shot" id="fig-qualitative">
+      <h3 class="title is-5 has-text-centered">Qualitative comparison on Bench2Drive</h3>
+      <a class="zoom" href="static/images/qualitative.webp" target="_blank" rel="noopener" title="Open the figure at full size">
+        <img src="static/images/qualitative.webp" width="2400" height="1045" loading="lazy" decoding="async"
+             alt="Five frames of a pedestrian-crossing route. MindDrive states a maintained speed in every frame while its speed waypoints accelerate, and it hits the pedestrian. Commit2Drive states keep speed, slow down and then stop, its waypoints follow, and it yields to the pedestrian. Below, the candidate trajectories behind every speed token of MindDrive nearly coincide, and those of the decisions of Commit2Drive separate.">
+      </a>
+      <figcaption>Closed-loop route 11381 (scenario <i>VehicleTurningRoutePedestrian</i>, Town12). <i>Say</i> is the stated decision and <i>Do</i> the decision realized by the speed waypoints.</figcaption>
+    </figure>
+
+    <figure class="shot is-narrow" id="fig-closedloop">
+      <h3 class="title is-5 has-text-centered">Closed-loop runs of MindDrive and Commit2Drive on two routes of Dev10</h3>
+      <a class="zoom" href="static/images/closedloop.webp" target="_blank" rel="noopener" title="Open the figure at full size">
+        <img src="static/images/closedloop.webp" width="1901" height="1822" loading="lazy" decoding="async"
+             alt="Ribbons of the stated decision and of the decision that the planned trajectory realizes over two whole closed-loop routes, with five frames of each run, for MindDrive and for Commit2Drive. The two ribbons of MindDrive disagree over long stretches; those of Commit2Drive mostly agree.">
+      </a>
+      <figcaption>Say and do at 2&nbsp;Hz over the whole run. On both routes, each model completes the route with one collision (DS 60).</figcaption>
+    </figure>
+
+    <figure class="shot" id="fig-scene">
+      <h3 class="title is-5 has-text-centered">Candidate trajectories of MindDrive and of Commit2Drive in the same scene of the validation set</h3>
+      <a class="zoom" href="static/images/same_scene.webp" target="_blank" rel="noopener" title="Open the figure at full size">
+        <img src="static/images/same_scene.webp" width="2400" height="775" loading="lazy" decoding="async"
+             alt="One validation scene with a construction site ahead. The speed curves of the seven candidate trajectories of MindDrive nearly coincide and all end in the stop region. The curves of the four decisions of Commit2Drive separate, and each ends in the region of its own decision.">
+      </a>
+      <figcaption>(b) The seven candidate trajectories of MindDrive, one for each speed token. (c) The trajectories of Commit2Drive under its four decisions.</figcaption>
+    </figure>
+
+    <figure class="shot is-narrow" id="fig-records">
+      <h3 class="title is-5 has-text-centered">Records of the dataset before and after the review and refinement</h3>
+      <a class="zoom" href="static/images/records.webp" target="_blank" rel="noopener" title="Open the figure at full size">
+        <img src="static/images/records.webp" width="2200" height="1465" loading="lazy" decoding="async"
+             alt="Two records of the dataset with the verdicts of the reviewer. In the first, the original annotation states a maintained speed while the expert stops, and the reviewer finds the contradiction. In the second, keeping the speed toward a red light is rejected by the reviewer and removed from the admissible set by an added rule.">
+      </a>
+      <figcaption>Two frames of the validation set, with the verdict of the reviewer.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="comparison">
+  <div class="container fixed-width">
+    <h2 class="title is-2">MindDrive vs. Commit2Drive: A Visual Comparison</h2>
+    <div class="background-container">
+<!-- generated:clips -->
+      <div class="compare">
+        <h3 class="compare-head is-minddrive">MindDrive</h3>
+        <h3 class="compare-head is-commit2drive">Commit2Drive (ours)</h3>
+        <div class="compare-cell is-minddrive">
+          <div class="box">
+            <h4 class="box-title">Signalized Junction Left Turn</h4>
+            <p class="where">Route 28198, Town15, first 14&nbsp;s (<a href="#fig-closedloop">whole route</a>)</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="28198"
+                   poster="static/images/route28198_minddrive.webp"
+                   aria-label="MindDrive in closed loop, waiting at a red light and starting on green, seconds 0 to 14 of route 28198: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route28198_minddrive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="compare-cell is-commit2drive">
+          <div class="box">
+            <h4 class="box-title">Signalized Junction Left Turn</h4>
+            <p class="where">Route 28198, Town15, first 14&nbsp;s (<a href="#fig-closedloop">whole route</a>)</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="28198"
+                   poster="static/images/route28198_commit2drive.webp"
+                   aria-label="Commit2Drive on the same route over the same seconds, waiting at a red light and starting on green, seconds 0 to 14 of route 28198: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route28198_commit2drive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="compare-cell is-minddrive">
+          <div class="box">
+            <h4 class="box-title">Signalized Turn at a Red Light</h4>
+            <p class="where">Route 2373, Town12, seconds 40 to 62</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="2373"
+                   poster="static/images/route2373_minddrive.webp"
+                   aria-label="MindDrive in closed loop, at a red light, through the green phase and a left turn, seconds 40 to 62 of route 2373: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route2373_minddrive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="compare-cell is-commit2drive">
+          <div class="box">
+            <h4 class="box-title">Signalized Turn at a Red Light</h4>
+            <p class="where">Route 2373, Town12, seconds 40 to 62</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="2373"
+                   poster="static/images/route2373_commit2drive.webp"
+                   aria-label="Commit2Drive on the same route over the same seconds, at a red light, through the green phase and a left turn, seconds 40 to 62 of route 2373: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route2373_commit2drive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="compare-cell is-minddrive">
+          <div class="box">
+            <h4 class="box-title">Accident</h4>
+            <p class="where">Route 2539, Town12, seconds 5 to 21</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="2539"
+                   poster="static/images/route2539_minddrive.webp"
+                   aria-label="MindDrive in closed loop, approaching an accident that blocks the lane, seconds 5 to 21 of route 2539: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route2539_minddrive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="compare-cell is-commit2drive">
+          <div class="box">
+            <h4 class="box-title">Accident</h4>
+            <p class="where">Route 2539, Town12, seconds 5 to 21</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="2539"
+                   poster="static/images/route2539_commit2drive.webp"
+                   aria-label="Commit2Drive on the same route over the same seconds, approaching an accident that blocks the lane, seconds 5 to 21 of route 2539: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route2539_commit2drive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="compare-cell is-minddrive">
+          <div class="box">
+            <h4 class="box-title">Pedestrian Crossing</h4>
+            <p class="where">Route 25863, Town07, first 14&nbsp;s</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="25863"
+                   poster="static/images/route25863_minddrive.webp"
+                   aria-label="MindDrive in closed loop, approaching a red light at which pedestrians cross, seconds 0 to 14 of route 25863: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route25863_minddrive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="compare-cell is-commit2drive">
+          <div class="box">
+            <h4 class="box-title">Pedestrian Crossing</h4>
+            <p class="where">Route 25863, Town07, first 14&nbsp;s</p>
+            <video controls muted loop playsinline preload="none" width="860" height="732" data-pair="25863"
+                   poster="static/images/route25863_commit2drive.webp"
+                   aria-label="Commit2Drive on the same route over the same seconds, approaching a red light at which pedestrians cross, seconds 0 to 14 of route 25863: front camera with the planned trajectory, the decision it states and the decision that its planned trajectory realizes">
+              <source src="static/videos/route25863_commit2drive.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+<!-- /generated:clips -->
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre><code id="bibtex-code">@article{zhang2026commit2drive,
+  title   = {Commit2Drive: Perception-Grounded Language Decisions as Commitments for Trajectory Planning in Vision-Language-Action Driving Models},
+  author  = {Zhang, Zikai and Shum, Hubert P. H. and Breckon, Toby P.},
+  journal = {arXiv preprint arXiv:2611.34614},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>&copy; 2026 The authors of Commit2Drive, Department of Computer Science, Durham University.</p>
+      <p>The layout follows the academic project pages made popular by <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

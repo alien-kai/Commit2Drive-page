@@ -1,0 +1,144 @@
+/* Commit2Drive project page. One file. The layout and its measures follow the MindDrive project page
+   (a Nerfies-style page on Bulma): the class names are those of Bulma, and only the rules that the page uses are here. */
+
+:root {
+  color-scheme: light;
+  --text: #4a4a4a;
+  --strong: #363636;
+  --light: #f5f5f5;        /* band of the abstract, BibTeX */
+  --panel: #f0f0f0;        /* rounded container of the clips */
+  --link: #3273dc;
+  --sans: "Noto Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+  --display: "Google Sans", "Noto Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: #fff; color: var(--text);
+  font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--strong); }
+:focus-visible { outline: 3px solid #3273dc; outline-offset: 2px; border-radius: 4px; }
+img, video { display: block; max-width: 100%; height: auto; }
+sup, sub { line-height: 0; }
+p, figure, h1, h2, h3, h4, pre { margin: 0; }
+
+/* ---------------------------------------------------------------- Bulma: containers, sections, titles, helpers */
+.container { margin: 0 auto; width: 100%; }
+.container.is-max-desktop { max-width: 960px; }
+.container.is-wide { max-width: 1216px; padding: 0.75rem; }      /* the title block of the reference spans the window */
+.container.fixed-width { max-width: 1000px; }
+.section { padding: 3rem 1.5rem; }
+.hero-body { padding: 3rem 1.5rem; }
+.title { color: var(--strong); font-weight: 600; line-height: 1.125; word-break: break-word; }
+.title:not(:last-child) { margin-bottom: 1.5rem; }
+.title.is-1 { font-size: 3rem; }
+.title.is-2 { font-size: 2.5rem; }
+.title.is-3 { font-size: 2rem; }
+.title.is-4 { font-size: 1.5rem; }
+.title.is-5 { font-size: 1.25rem; }
+.is-size-5 { font-size: 1.25rem; }
+.has-text-centered { text-align: center; }
+.has-text-justified { text-align: justify; }
+.content:not(:last-child) { margin-bottom: 1.5rem; }
+.content p:not(:last-child) { margin-bottom: 1em; }
+.column.is-four-fifths { width: 80%; margin: 0 auto; padding: 0.75rem; }
+
+/* ---------------------------------------------------------------- title block */
+.title.publication-title { font-family: var(--display); font-size: 2.75rem; line-height: 1.2; text-wrap: balance; }
+.publication-authors { font-family: var(--display); }
+.publication-authors a { color: hsl(204, 86%, 53%); }
+.publication-authors a:hover { text-decoration: underline; }
+.publication-notes { font-family: var(--display); font-size: 0.875rem; }
+.author-block { display: inline-block; }
+.author-block + .author-block { margin-left: 0.3em; }
+.publication-links { padding: 0.75rem; }
+.link-block { display: inline-block; margin: 5px 2px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; height: 2.5em; padding: calc(0.5em - 1px) 1.25em;
+  border: 1px solid transparent; border-radius: 9999px; background: var(--strong); color: #fff;
+  font-family: var(--sans); font-size: 1rem; line-height: 1.5; white-space: nowrap; cursor: pointer;
+}
+a.button:hover { background: #2f2f2f; color: #fff; }
+.button .icon { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; margin: 0 0.25em 0 -0.25em; }
+.button.is-waiting { background: #7a7a7a; cursor: default; }
+
+/* ---------------------------------------------------------------- abstract: the light band inside the title block */
+.hero.is-light { background: var(--light); color: rgba(0, 0, 0, 0.7); }
+.hero.is-light .title { color: rgba(0, 0, 0, 0.7); }
+#abstract { margin-top: 0.5rem; }
+
+/* ---------------------------------------------------------------- figures, tables, video */
+.zoom { display: block; cursor: zoom-in; }
+.zoom.is-narrow, .shot.is-narrow .zoom { max-width: 760px; margin-left: auto; margin-right: auto; }
+#main-video { width: 100%; background: #0e111a; }
+.table-shot + .table-row, .shot + .shot { margin-top: 3rem; }
+.table-shot .title, .shot .title { margin-bottom: 1rem; text-wrap: balance; }
+.table-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem 3%; }
+.table-row .table-shot { flex: 0 1 48.5%; min-width: 0; }
+.shot figcaption { margin-top: 0.9rem; text-align: center; font-size: 0.95rem; }
+
+/* ---------------------------------------------------------------- the clips: two tinted columns in a rounded container */
+.background-container { padding: 30px; border-radius: 15px; background: var(--panel); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+.compare-head { padding: 12px 12px 14px; border-radius: 10px 10px 0 0; color: var(--strong); font-size: 1.5rem; font-weight: 600; line-height: 1.125; text-align: center; }
+.compare-cell { padding: 0 12px 12px; }
+.compare-cell:nth-last-child(-n+2) { border-radius: 0 0 10px 10px; }
+.compare .is-minddrive { background: #fff0f0; }
+.compare .is-commit2drive { background: #f0fff0; }
+.box {
+  padding: 1.25rem; border-radius: 6px; background: #fff; color: var(--text);
+  box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1), 0 0 0 1px rgba(10, 10, 10, 0.02);
+}
+.box-title { color: var(--text); font-size: 1rem; font-weight: 600; line-height: 1.25; text-align: center; }
+.where { margin: 0.15rem 0 0.75rem; font-size: 0.82rem; line-height: 1.3; text-align: center; }
+.box video { width: 100%; border-radius: 6px; }
+
+/* ---------------------------------------------------------------- BibTeX and footer */
+pre {
+  padding: 1.25em 1.5em; overflow-x: auto; background: var(--light); color: var(--text);
+  font: 0.875em/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+pre code { font: inherit; }
+.footer { padding: 3rem 1.5rem 6rem; background: #fafafa; font-size: 0.9rem; }
+.footer p { margin: 0.2rem 0; }
+
+/* ---------------------------------------------------------------- narrower screens */
+@media (max-width: 1023px) {
+  .title.publication-title { font-size: 2.25rem; }
+  .title.is-2 { font-size: 2rem; }
+}
+@media (max-width: 768px) {
+  .section, .hero-body { padding: 2rem 1rem; }
+  .container.is-wide { padding: 0; }
+  .title.publication-title { font-size: 1.6rem; }
+  .title.is-2 { font-size: 1.6rem; }
+  .title.is-3 { font-size: 1.5rem; }
+  .title.is-5 { font-size: 1.1rem; }
+  .is-size-5 { font-size: 1.05rem; }
+  .column.is-four-fifths { width: 100%; padding: 0; }
+  #abstract { margin-left: -0.5rem; margin-right: -0.5rem; padding: 2rem 1rem; }
+  .has-text-justified { text-align: left; }
+  .table-row { gap: 2rem; }
+  .table-row .table-shot { flex-basis: 100%; }
+  /* one column: the two panels of a route follow each other, each in the tint of its model; little is spent on
+     the frames around a panel, so that it keeps the width of the screen */
+  #comparison { padding-left: 8px; padding-right: 8px; }
+  #comparison .title.is-2 { padding: 0 8px; }
+  .background-container { padding: 8px; border-radius: 12px; }
+  .compare { grid-template-columns: 1fr; row-gap: 8px; }
+  .compare-head { display: none; }
+  .compare-cell, .compare-cell:nth-last-child(-n+2) { padding: 8px; border-radius: 10px; }
+  .box { padding: 8px; }
+  .box-title { margin-top: 4px; }
+}
+
+@media print {
+  video, .publication-links { display: none !important; }
+  .section, .hero-body { padding: 16px 0; }
+}
